@@ -21,11 +21,10 @@
   text-decoration-skip-ink: auto;
   font-size: unset;
   z-index: 100;
-  width: calc(100%);
-  padding: 0px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 16px 0 0;
   margin: 0px;
-  /* padding-left: 10px; */
-  padding-right: 10px;
 }
 
 #top-menu a {
@@ -92,7 +91,7 @@
   box-shadow: 0 2px 10px rgba(0,0,0,.2);
   z-index: 1000;
   min-width: 180px;
-  margin-top: 4px;
+  margin-top: 8px;
   text-align: left;
 }
 
