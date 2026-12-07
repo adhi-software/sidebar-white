@@ -1,11 +1,10 @@
-/* Redmine 7.0 (Propshaft): core CSS is served as a root logical asset.
-   Old relative path ../../../stylesheets/application.css no longer resolves. */
+/* Redmine 7 (Propshaft) serves core CSS at the root */
 @import url(/application.css);
 @import url(./fonts/roboto/roboto.css);
-/* Semantic UI (dropdown + transition) bundled locally instead of a CDN.
-   Self-contained: the dropdown caret font is embedded as a data: URI. */
+/* Bundled Semantic UI dropdown + transition */
 @import url(./semantic/transition.min.css);
 @import url(./semantic/dropdown.min.css);
+@import url(./dark.css);
 @import url('https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Oxygen:wght@300;400;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
@@ -53,9 +52,7 @@
   background-image: url('data:image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2229%22%20height%3D%2229%22%20viewBox%3D%220%200%2024%2024%22%20style%3D%22fill%3A%20%2344546f%22%3E%3Cpath%20d%3D%22M12%202C6.579%202%202%206.579%202%2012s4.579%2010%2010%2010%2010-4.579%2010-10S17.421%202%2012%202zm0%205c1.727%200%203%201.272%203%203s-1.273%203-3%203c-1.726%200-3-1.272-3-3s1.274-3%203-3zm-5.106%209.772c.897-1.32%202.393-2.2%204.106-2.2h2c1.714%200%203.209.88%204.106%202.2C15.828%2018.14%2014.015%2019%2012%2019s-3.828-.86-5.106-2.228z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E');
 }
 
-/* Profile popup: theme.js rebuilds #account as Redmine's core dropdown markup.
-   The plugin layout does not link the core dropdown.css, so a minimal copy of
-   those styles is kept here, adapted to the white top bar. */
+/* Profile popup: minimal copy of core dropdown.css, which the layout doesn't link */
 #account div.profileicon {
   width: 29px;
   height: 29px;
@@ -128,8 +125,7 @@
   border-top: 1px solid #e9ecef;
 }
 
-#top-menu li a:hover, #project-jump .drdn-content a:hover,
-#main-menu ul a:hover{
+#top-menu li a:hover, #project-jump .drdn-content a:hover{
   background-color:#E9EAEC;
   text-decoration: none;
   color: #6B778C !important;
@@ -288,7 +284,8 @@ input.autocomplete {
 }
 
 #quick-search #q:focus, #projects-quick-search:focus{
-  border: 2px solid #1D7AFC;
+  border-color: #1D7AFC;
+  box-shadow: inset 0 0 0 1px #1D7AFC;
   color: #000;
 }
 
@@ -338,8 +335,7 @@ div#clockINOUT, div#issueLog, div#notification, div#project-jump{
   background-color: #E9EAEC;
 }
 
-/* body.has-main-menu #header included to outweigh the core Redmine 7 rule
-   that adds padding-block-end: 2rem, which overflows the 56px top bar */
+/* Outweighs core's padding-block-end on body.has-main-menu #header */
 #header, body.has-main-menu #header{
   min-height: unset;
   position: unset;
@@ -369,35 +365,70 @@ div#clockINOUT, div#issueLog, div#notification, div#project-jump{
   font-size: 2em;
 }
 
-#main-menu{
-  bottom: unset;
-  left: unset;
-  margin: 0px;
-  padding: 0px;
-  width: 100%;
-  background: #ffffff;
+#top-menu #header h1 {
+  max-width: calc(100vw - 1220px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-/* The menu is server-rendered inside #header and only relocated into #left-nav
-   by theme.js on document-ready. Until then the sidebar column styles make one
-   menu row (e.g. "Purchasing") peek through the gap between the fixed top bar
-   and #main, flashing on every page load. Hide it while still inside #header;
-   below 900px the JS never relocates it, so it must stay visible there. */
+/* Hide the menu until theme.js moves it into #left-nav */
 @media (min-width: 900px) {
   #header #main-menu {
     display: none;
   }
 }
 
+@media screen and (min-width: 900px) and (max-width: 1439px) {
+  #top-menu #header {
+    position: static;
+    transform: none;
+    flex: 1;
+    min-width: 0;
+    padding-inline: 12px;
+    container-type: inline-size;
+  }
+
+  #top-menu #header h1 {
+    max-width: 100%;
+    font-size: 1.6em;
+  }
+
+  @container (max-width: 100px) {
+    #top-menu #header h1 {
+      visibility: hidden;
+    }
+  }
+}
+
+/* Side navigation; dark.css overrides the --nav-* colours */
+
 #left-nav{
   position: fixed;
   top: 57px;
-  height: 100%;
+  bottom: 0;
   width: 240px;
-  border-right: 2px solid #e2e4ea;
-  background: #FFFFFF;
+  border-right: 2px solid var(--nav-border);
+  background: var(--nav-bg);
   overflow: auto;
   z-index: 100;
+  --nav-bg: #ffffff;
+  --nav-border: #e2e4ea;
+  --nav-text: #44546f;
+  --nav-icon: #626f86;
+  --nav-heading: #626f86;
+  --nav-hover: #091e420f;
+  --nav-selected-bg: #e9f2ff;
+  --nav-selected: #0c66e4;
+}
+
+#main-menu{
+  bottom: unset;
+  left: unset;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: var(--nav-bg);
 }
 
 #main-menu ul{
@@ -410,10 +441,137 @@ div#clockINOUT, div#issueLog, div#notification, div#project-jump{
   width: 100%;
 }
 
-#main-menu ul a{
-  color: #6B778C;
+#left-nav #main-menu li{
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 16px 0 22px;
+  background: transparent;
+}
+
+#left-nav #main-menu li a{
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--nav-text);
+  font-size: 14px;
   font-weight: 500;
-  line-height: 2;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#left-nav #admin-menu a{
+  background: none !important;
+}
+
+#left-nav #admin-menu a .icon-label{
+  margin: 0;
+}
+
+#left-nav #main-menu li > svg{
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  color: var(--nav-icon);
+  stroke: currentColor;
+  stroke-width: 2px;
+  fill: none;
+}
+
+#left-nav #main-menu li:hover{
+  background-color: var(--nav-hover);
+}
+
+#left-nav #main-menu li a:hover{
+  color: var(--nav-text);
+  text-decoration: none;
+}
+
+#left-nav #main-menu li.highlighted{
+  background-color: var(--nav-selected-bg);
+}
+
+#left-nav #main-menu li.highlighted > a,
+#left-nav #main-menu li a.selected,
+#left-nav #main-menu li a.selected:hover{
+  margin: 0;
+  padding: 0;
+  color: var(--nav-selected);
+  font-weight: 600;
+  background: none;
+  box-shadow: none;
+}
+
+#left-nav #main-menu li.highlighted > svg{
+  color: var(--nav-selected);
+}
+
+#left-nav #main-menu li.highlighted::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  background: var(--nav-selected);
+  border-radius: 0 4px 4px 0;
+}
+
+#main-menu .menu-children {
+  top: 0px;
+  box-shadow: 0px 0px 40px rgba(0,0,0,.4);
+  border: 1px solid var(--nav-border);
+  border-radius: 5px;
+  background: var(--nav-bg);
+}
+
+/* Redmine's page sidebar, placed under the menu by theme.js */
+#sidebar{
+  background-color: var(--nav-bg);
+  border-inline-start: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 50px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--nav-text);
+}
+
+.border-top{
+  margin-top: 8px;
+  border-top: 1px solid var(--nav-border);
+}
+
+#left-nav #sidebar h3{
+  margin: 16px 0 4px;
+  padding: 0 22px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--nav-heading);
+}
+
+#sidebar-wrapper > :is(p, h4, form, div, table):not(#admin-menu){
+  display: block;
+  box-sizing: border-box;
+  padding-inline: 22px 16px;
 }
 
 #main{
@@ -426,68 +584,6 @@ div#clockINOUT, div#issueLog, div#notification, div#project-jump{
   position: relative;
   left: 242px;
   width: calc(100% - 242px);
-}
-
-#main-menu li a.selected {
-  color: #0c66e4;
-  font-weight: 600;
-  background-color: #e9f2ff;
-  box-shadow: none;
-}
-#main-menu li a{
-  width: 100%;
-}
-
-#main-menu li.highlighted{
-  background-color: #e9f2ff;
-  position: relative;
-}
-
-#sidebar{
-  background-color: #FFFFFF;
-  width: 100%;
-  padding-left: 0px;
-  margin: 0px;
-  line-height: 2;
-  padding-bottom: 50px;
-}
-
-.border-top{
-  border-top: 2px solid #e2e4ea;
-}
-
-#sidebar a.selected {
-  line-height: 2;
-  padding: 0px;
-  margin: 0px;
-  padding: 4px 10px 4px 10px;
-  background-color: #e9f2ff;
-}
-
-#sidebar h3{
-  padding: 4px 10px 4px 10px;
-}
-
-#main-menu li a.new-object {
-  background-color: inherit;
-}
-
-#main-menu .menu-children li a{
-  color: #6B778C;
-}
-
-#main-menu li a.selected:hover {
-  color: #0c66e4 !important;
-  background-color: #e9f2ff;
-  box-shadow: none;
-}
-
-#main-menu li a:hover {
-  background-color: #e9f2ff;
-}
-
-#main-menu li:hover {
-  background-color: #e9f2ff;
 }
 
 .toggle-icon{
@@ -513,11 +609,22 @@ div#clockINOUT, div#issueLog, div#notification, div#project-jump{
 }
 
 #left-nav.sidenav-left{
-  width: 20px;
+  width: 64px;
+}
+
+/* Collapsed icon rail: hide labels in place so hover-expand doesn't shift */
+#left-nav.sidenav-left:not(.hover){
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+#left-nav.sidenav-left:not(.hover) #main-menu a,
+#left-nav.sidenav-left:not(.hover) #sidebar-wrapper > :not(#admin-menu){
+  visibility: hidden;
 }
 
 .toggle-icon.left{
-  left: 10px;
+  left: 51px;
 }
 
 #left-nav.hover{
@@ -529,116 +636,8 @@ div#clockINOUT, div#issueLog, div#notification, div#project-jump{
 }
 
 #main.left{
-  width: calc(100% - 22px);
-  left: 22px;
-}
-
-.menu-icon{
-  width: 25px;
-  height: 25px;
-}
-
-#main-menu li {
-  display: flex;
-  align-items: center;
-  justify-content: left;
-  padding: 5px 0px 5px 20px;
-}
-
-#main-menu li > svg {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  margin-right: 6px;
-}
-
-#main-menu li.highlighted::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 4px;
-  height: 60%;
-  background: var(--ds-text-selected, #0052CC);
-  border-radius: 0 var(--ds-border-radius, 4px) var(--ds-border-radius, 4px) 0;
-}
-
-#main-menu .menu-children {
-  top: 0px;
-  box-shadow: 0px 0px 40px rgba(0,0,0,.4);
-  border: 1px solid #e2e4ea;
-  border-radius: 5px;
-}
-
-#main-menu .menu-children li{
-  background-color: inherit;
-}
-
-#main-menu .menu-children li a{
-  background-color: inherit;
-  width: inherit;
-}
-
-#main-menu .menu-children li a:hover {
-  background-color: unset;
-}
-
-#main-menu .menu-children li:hover {
-  background-color: #e9f2ff;
-}
-
-#sidebar p,#sidebar ul, #sidebar h3, #sidebar h4, #sidebar div{
-  padding-left: 10px;
-}
-
-#admin-menu{
-  padding-left: 0px !important;
-  font-size: 14px;
-}
-
-#admin-menu ul{
-  padding-left: 0px;
-}
-
-/* Match #main-menu item layout: same indent, row height and icon gap */
-#admin-menu ul li,
-#admin-menu li {
-  display: flex;
-  align-items: center;
-  justify-content: left;
-  padding: 5px 0px 5px 20px;
-}
-
-/* Match #main-menu link typography: same colour, weight and line-height */
-#admin-menu ul a,
-#admin-menu a{
-  background: unset !important;
-  color: #6B778C;
-  font-weight: 500;
-  line-height: 2;
-  font-size: 14px;
-  padding-left: 0px;
-  width: 100%;
-}
-
-#admin-menu li > svg,
-#admin-menu svg {
-  flex-shrink: 0;
-  margin-right: 6px;
-}
-
-#admin-menu li a.selected,
-#admin-menu li a.selected:hover {
-  color: #0c66e4;
-  font-weight: 600;
-  background-color: #e9f2ff;
-  padding-left: 0px !important;
-}
-
-#admin-menu li.highlighted,
-#admin-menu li:hover {
-  background-color: #e9f2ff;
+  width: calc(100% - 66px);
+  left: 66px;
 }
 
 .box {
@@ -744,7 +743,7 @@ table.list th, .table-list-header {
   white-space:nowrap;
   font-weight:bold;
   height: 42px;
-  color: #6b778c;
+  color: #5e6c84;
   align-content: center;
   border-width:  1px 0px 1px 1px;
   border-style: solid;
@@ -755,7 +754,7 @@ table.list th, .table-list-header {
 table.list th:hover, .table-list-header:hover {
   background-color: #e9ebee;
   box-shadow: inset 0 0 0 3px #f7f8f9;
-  color: #657288;
+  color: #44546f;
 }
 
 /**** table curve *****/
@@ -779,7 +778,7 @@ table.list tbody tr:last-of-type td:last-child {
 table.list th a,
 table.list th a:link,
 table.list th a:visited {
-    color: #808a9c;
+    color: #5e6c84;
     text-decoration: none;
 }
 
@@ -796,7 +795,7 @@ table.list td a:active {
 	text-decoration: underline;
 }
 
-table.list th a:hover, table.list th a:active{ color: #657288; text-decoration: underline;}
+table.list th a:hover, table.list th a:active{ color: #44546f; text-decoration: underline;}
 
 table.list:not(.odd-even) tbody tr:nth-child(odd), .odd, #issue-changesets div.changeset:nth-child(odd) { background-color:#ffffff; height: 42px !important;}
 table.list:not(.odd-even) tbody tr:nth-child(even), .even, #issue-changesets div.changeset:nth-child(even) { background-color: rgb(255, 255, 255);
@@ -814,6 +813,12 @@ table.list:not(.odd-even) tbody tr:nth-child(even):hover, .even:hover, #issue-ch
   display: flex;
   align-items: center;
   box-sizing: unset;
+  background-color: var(--cc-bg);
+  color: var(--cc-fg);
+}
+
+.avatar-color-1, .avatar-color-3 {
+  color: #172b4d;
 }
 
 form#query_form fieldset > div > b > label {
@@ -852,6 +857,11 @@ input[type="submit"], button, .ui-dialog .ui-dialog-buttonpane button {
 	margin: 0px;
 }
 
+:is(input[type="submit"], button, #quick-search label a):focus-visible {
+	outline: 2px solid var(--sw-accent-hover, #1D7AFC);
+	outline-offset: 2px;
+}
+
 input[type="submit"]:hover,
 button[type="submit"]:hover {
 	background-color: #064fb6;
@@ -859,6 +869,22 @@ button[type="submit"]:hover {
 }
 
 div.issue {background: #fff;}
+
+#content > div.flash, #content > #errorExplanation, #content .nodata {
+  clear: both;
+}
+
+#footer, .pagination .items, p.other-formats {
+  color: #6B778C;
+}
+
+div.flash.notice {
+  color: #216e4e;
+}
+
+.pagination ul.pages li.current {
+  background-color: #0c66e4;
+}
 
 a.icon {
   color: var(--ds-text-inverse, #016bff);
@@ -935,8 +961,9 @@ select {
   opacity: 1;
 }
 
-input:focus, select:focus, textarea:focus, input[type="text"]:focus, input[type="date"]:focus, input[type="password"]:focus {
-  border: 2px solid #1D7AFC;
+input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]):focus, select:focus, textarea:focus {
+  border-color: #1D7AFC;
+  box-shadow: inset 0 0 0 1px #1D7AFC;
   color: #000;
 }
 
@@ -954,8 +981,7 @@ span.select2-container--default span.select2-selection--single{
 }
 
 .approve, .submit, .hire, .convert_lead {
-  background-color: #449d44 !important;
-  ;
+  background-color: #1f845a !important;
 }
 
 .reject, .cancel_leave {
@@ -963,7 +989,7 @@ span.select2-container--default span.select2-selection--single{
 }
 
 .approve:hover, .submit:hover, .hire:hover, .convert_lead:hover {
-  background-color: #388438 !important;
+  background-color: #216e4e !important;
 }
 
 .reject:hover, .cancel_leave:hover {
@@ -1015,24 +1041,8 @@ svg {
   display: none;
 }
 
-#sidebar h3, #sidebar {
-  font-size: 14px;
-}
-
 a.icon:hover svg, a.icon-only:hover svg {
   stroke: #016bff;
-}
-
-#admin-menu svg {
-  stroke: #44546f;
-  width: 24px;
-  height: 24px;
-  stroke-width: 2.1px;
-}
-
-#admin-menu li.highlighted svg {
-  stroke: #016bff;
-  fill: none !important;
 }
 
 html>body .tabular p, table.list, .table-list {
@@ -1058,22 +1068,131 @@ div.issue .attribute .value {
   overflow: hidden;
 }
 
-.tab-title {
-  float: left;
-  padding-top: 3px;
-  padding-right: 3px;
-  padding-left: 3px;
+#content .tabs, .tab-title {
+  --tab-line: #dcdfe4;
+  --tab-text: #44546f;
+  --tab-hover: #172b4d;
+  --tab-hover-line: #b3b9c4;
+  --tab-hover-bg: #091e420f;
+  --tab-selected: #0c66e4;
+  --tab-bg: #ffffff;
 }
 
-#main-menu .menu-title {
-  text-align: left;
-  padding: 16px 20px;
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-  color: #172b4d;
-  background: #ffffff;
-  border-block-end: 1px solid #e2e4ea;
+.tab-title {
+  float: left;
+  box-sizing: border-box;
+  block-size: 41px;
+  padding-inline-end: 24px;
+  border-block-end: 1px solid var(--tab-line);
+}
+
+#content .tab-title h2 {
+  margin: 0;
+  padding: 0;
+  line-height: 40px;
+  white-space: nowrap;
+}
+
+#content .tabs {
+  block-size: 41px;
+  margin-block-end: 16px;
+}
+
+#content .tabs ul {
+  padding-inline-start: 0;
+  border-block-end: 1px solid var(--tab-line);
+}
+
+#content .tabs ul li {
+  margin-inline-end: 4px;
+}
+
+#content .tabs ul li a {
+  position: relative;
+  padding: 10px 10px 11px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--tab-text);
+}
+
+#content .tabs ul li a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 10px;
+  inset-block-end: 0;
+  block-size: 2px;
+  border-radius: 2px 2px 0 0;
+}
+
+#content .tabs ul li a:hover {
+  color: var(--tab-hover);
+}
+
+#content .tabs ul li a:hover::after {
+  background: var(--tab-hover-line);
+}
+
+#content .tabs ul li a:focus-visible {
+  outline: 2px solid var(--tab-selected);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+#content .tabs ul li a.selected,
+#content .tabs ul li a.selected:hover {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--tab-selected);
+  font-weight: 600;
+}
+
+#content .tabs ul li a.selected::after {
+  block-size: 3px;
+  background: var(--tab-selected);
+}
+
+#content div.tabs-buttons {
+  inline-size: 64px;
+  block-size: 40px;
+  background: var(--tab-bg);
+  border-block-end: 1px solid var(--tab-line);
+}
+
+#content :is(button.tab-left, button.tab-right) {
+  inset-block-end: 6px;
+  block-size: 28px;
+  inline-size: 28px;
+  padding: 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+}
+
+#content button.tab-left {
+  inset-inline-end: 32px;
+}
+
+#content button.tab-right {
+  inset-inline-end: 2px;
+}
+
+#content :is(button.tab-left, button.tab-right):hover {
+  background: var(--tab-hover-bg);
+}
+
+#content :is(button.tab-left, button.tab-right).disabled {
+  background: none;
+  opacity: 0.4;
+}
+
+#content :is(button.tab-left, button.tab-right) svg.icon-svg {
+  stroke: var(--tab-text);
 }
 
 @media screen and (min-width: 900px) {
@@ -1085,6 +1204,18 @@ div.issue .attribute .value {
 @media screen and (max-width: 899px) {
   .mobile-hide {
     display: none !important;
+  }
+
+  #header, body.has-main-menu #header {
+    position: fixed;
+    display: block;
+    width: 100%;
+    height: 64px;
+  }
+
+  #main {
+    top: 0;
+    margin-bottom: 0;
   }
 }
 
