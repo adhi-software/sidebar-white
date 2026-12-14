@@ -51,7 +51,7 @@
   background-image: url('data:image/svg+xml, %3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2229%22%20height%3D%2229%22%20viewBox%3D%220%200%2024%2024%22%20style%3D%22fill%3A%20%2344546f%22%3E%3Cpath%20d%3D%22M12%202C6.579%202%202%206.579%202%2012s4.579%2010%2010%2010%2010-4.579%2010-10S17.421%202%2012%202zm0%205c1.727%200%203%201.272%203%203s-1.273%203-3%203c-1.726%200-3-1.272-3-3s1.274-3%203-3zm-5.106%209.772c.897-1.32%202.393-2.2%204.106-2.2h2c1.714%200%203.209.88%204.106%202.2C15.828%2018.14%2014.015%2019%2012%2019s-3.828-.86-5.106-2.228z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E');
 }
 
-/* Profile popup: minimal copy of core dropdown.css, which the layout doesn't link */
+/* Profile popup (core dropdown.css isn't linked) */
 #account div.profileicon {
   width: 29px;
   height: 29px;
@@ -334,7 +334,7 @@ div#clockINOUT, div#issueLog, div#notification, div#project-jump{
   background-color: #E9EAEC;
 }
 
-/* Outweighs core's padding-block-end on body.has-main-menu #header */
+/* Overrides core #header padding */
 #header, body.has-main-menu #header{
   min-height: unset;
   position: unset;
@@ -611,7 +611,7 @@ div#clockINOUT, div#issueLog, div#notification, div#project-jump{
   width: 64px;
 }
 
-/* Collapsed icon rail: hide labels in place so hover-expand doesn't shift */
+/* Icon rail: hide labels without shifting on hover */
 #left-nav.sidenav-left:not(.hover){
   overflow-x: hidden;
   scrollbar-width: none;
@@ -803,8 +803,9 @@ table.list:not(.odd-even) tbody tr:nth-child(odd):hover, .odd:hover, #issue-chan
 table.list:not(.odd-even) tbody tr:nth-child(even):hover, .even:hover, #issue-changesets div.changeset:nth-child(even):hover { background-color:#eeeeee; }
 
 [class^="colorcode-box"]{
-  font-weight: 500;
-  padding: 4px;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 8px;
   border-radius: 5px;
   text-align: center !important;
   height: 14px;
@@ -812,11 +813,12 @@ table.list:not(.odd-even) tbody tr:nth-child(even):hover, .even:hover, #issue-ch
   display: flex;
   align-items: center;
   box-sizing: unset;
-  background-color: var(--cc-bg);
+  background-color: var(--cc-soft);
   color: var(--cc-fg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cc-bg) 30%, transparent);
 }
 
-.avatar-color-1, .avatar-color-3 {
+.avatar-color-1, .avatar-color-3, .avatar-color-4, .avatar-color-7 {
   color: #172b4d;
 }
 
@@ -938,6 +940,10 @@ select {
   padding-bottom: 6px;
 }
 
+.ui.selection.dropdown .menu {
+  box-sizing: border-box;
+}
+
 .ui.selection.dropdown > .dropdown.icon {
   top: 50%;
   margin-top: 0;
@@ -1056,6 +1062,76 @@ html>body .tabular p, table.list, .table-list {
 
 .ui-widget-header {
   background-color:#f7f8f9;
+}
+
+/* jQuery UI dialogs */
+.ui-dialog.ui-widget.ui-widget-content {
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 8px 12px #091e4226, 0 0 1px #091e424f;
+}
+
+.ui-dialog .ui-dialog-titlebar {
+  padding: 12px 48px 12px 20px;
+  border: 0;
+  border-bottom: 1px solid #dfe1e6;
+  border-radius: 8px 8px 0 0;
+  background: none;
+  color: #172b4d;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close {
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+}
+
+.ui-dialog .ui-dialog-titlebar .ui-dialog-titlebar-close:hover {
+  background: #f1f2f4;
+}
+
+.ui-dialog .ui-dialog-content {
+  padding: 16px 20px;
+}
+
+.ui-dialog .ui-dialog-content fieldset:not(:has(> legend)) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ui-dialog .ui-dialog-buttonpane {
+  margin: 0;
+  padding: 12px 20px;
+  border-top: 1px solid #dfe1e6;
+  border-radius: 0 0 8px 8px;
+}
+
+.ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset {
+  display: flex;
+  gap: 8px;
+}
+
+.ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset button {
+  margin: 0;
+}
+
+/* Buttons after the first are secondary */
+.ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset button + button {
+  background-color: #f1f2f4;
+  color: #44546f;
+}
+
+.ui-dialog .ui-dialog-buttonpane .ui-dialog-buttonset button + button:hover {
+  background-color: #dfe1e6;
+  color: #172b4d;
 }
 
 html>body  {
@@ -1220,4 +1296,106 @@ div.issue .attribute .value {
 
 .top-menu__links ul {
   align-items: center;
+}
+/***** Query options: column selector move buttons *****/
+#list-definition .buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: center;
+  margin-top: 18px;
+}
+#list-definition .buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 34px;
+  height: 34px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--sw-border-input, #c1c7d0);
+  border-radius: 8px;
+  background: var(--sw-overlay, #fff);
+  color: var(--sw-text-muted, #44546f);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1 !important;
+  box-shadow: 0 1px 1px rgba(9, 30, 66, .08);
+}
+#list-definition .buttons button:hover {
+  border-color: var(--sw-accent, #0c66e4);
+  background: var(--sw-selected, #e9f2ff);
+  color: var(--sw-accent, #0c66e4);
+}
+#list-definition .buttons button:active { background: var(--sw-pressed, #cce0ff); }
+#list-definition .buttons button:is(:first-child, :last-child):not(:has(svg)) { font-size: 23px; }
+#list-definition .buttons button svg.icon-svg { width: 18px; height: 18px; stroke: currentColor; }
+
+/* ERPmine list boards */
+:root {
+  --wk-text: var(--sw-text-strong, #172b4d);
+  --wk-text-muted: var(--sw-text-muted, #44546f);
+  --wk-text-subtle: var(--sw-text-subtle, #626f86);
+  --wk-title: var(--sw-text-strong, #172b4d);
+  --wk-title-hover: var(--sw-accent, #0c66e4);
+  --wk-title-hover-decoration: none;
+  --wk-accent: var(--sw-accent, #0c66e4);
+  --wk-focus: var(--sw-accent, #0c66e4);
+  --wk-danger: var(--sw-danger, #c9372c);
+  --wk-weight-strong: 600;
+
+  --wk-surface: var(--sw-overlay, #fff);
+  --wk-border: var(--sw-border, #e6e6e6);
+  --wk-divider: var(--sw-border, #f1f2f4);
+  --wk-radius: 10px;
+  --wk-radius-sm: 6px;
+  --wk-shadow: 0 1px 1px rgba(9, 30, 66, .06);
+  --wk-hover-bg: var(--sw-overlay, #fff);
+  --wk-hover-border: var(--sw-border-input, #c1c7d0);
+  --wk-hover-shadow: var(--sw-shadow, 0 4px 12px rgba(9, 30, 66, .12));
+  --wk-action-hover-bg: var(--sw-hover, rgba(9, 30, 66, .06));
+  --wk-avatar-radius: 50%;
+
+  --wk-col-bg: var(--sw-raised, #f7f8f9);
+  --wk-col-border: transparent;
+  --wk-col-radius: 12px;
+  --wk-col-title: var(--sw-text-muted, #44546f);
+  --wk-col-title-size: 12px;
+  --wk-col-title-case: uppercase;
+  --wk-col-title-spacing: .04em;
+  --wk-chip-bg: var(--sw-border, #e4e6ea);
+  --wk-chip-radius: 10px;
+  --wk-tile-bg: var(--sw-raised, #f7f8f9);
+  --wk-tile-border: transparent;
+  --wk-chart-empty: var(--sw-border, #dfe1e6);
+
+  --wk-toggle-bg: var(--sw-raised, #f1f2f4);
+  --wk-toggle-border: var(--sw-border, #dfe1e6);
+  --wk-toggle-radius: 8px;
+  --wk-toggle-text: var(--sw-text-muted, #44546f);
+  --wk-toggle-weight: 500;
+  --wk-toggle-hover-bg: var(--sw-hover, rgba(9, 30, 66, .06));
+  --wk-toggle-on-bg: var(--sw-overlay, #fff);
+  --wk-toggle-on-text: var(--sw-accent, #0c66e4);
+  --wk-toggle-on-shadow: 0 1px 2px rgba(9, 30, 66, .16);
+
+  --wk-status-blue: #2563eb;
+  --wk-status-emerald: #059669;
+  --wk-status-amber: #d97706;
+  --wk-status-red: #dc2626;
+  --wk-status-violet: #7c3aed;
+  --wk-status-cyan: #0891b2;
+  --wk-status-pink: #db2777;
+  --wk-status-indigo: #4f46e5;
+  --wk-status-lime: #65a30d;
+  --wk-status-orange: #ea580c;
+  --wk-status-teal: #0d9488;
+  --wk-status-fuchsia: #c026d3;
+  --wk-status-sky: #0284c7;
+  --wk-status-rose: #e11d48;
+  --wk-status-purple: #9333ea;
+  --wk-status-yellow: #ca8a04;
+  --wk-status-green: #16a34a;
+  --wk-status-slate: #64748b;
 }

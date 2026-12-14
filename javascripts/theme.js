@@ -53,57 +53,44 @@ const topMenus = {
 };
 
 const colorCodeColors = [
-  { "background": "#3498DB", "color": "#000000" },
-  { "background": "#E74C3C", "color": "#000000" },
-  { "background": "#2ECC71", "color": "#000000" },
-  { "background": "#9B59B6", "color": "#FFFFFF" },
-  { "background": "#F1C40F", "color": "#000000" },
-  { "background": "#1ABC9C", "color": "#000000" },
-  { "background": "#E67E22", "color": "#000000" },
-  { "background": "#34495E", "color": "#FFFFFF" },
-  { "background": "#7F8C8D", "color": "#000000" },
-  { "background": "#C0392B", "color": "#FFFFFF" },
-  { "background": "#2980B9", "color": "#000000" },
-  { "background": "#27AE60", "color": "#000000" },
-  { "background": "#8E44AD", "color": "#FFFFFF" },
-  { "background": "#F39C12", "color": "#000000" },
-  { "background": "#D35400", "color": "#000000" },
-  { "background": "#2C3E50", "color": "#FFFFFF" },
-  { "background": "#BDC3C7", "color": "#000000" },
-  { "background": "#A93226", "color": "#FFFFFF" },
-  { "background": "#1F618D", "color": "#FFFFFF" },
-  { "background": "#196F3D", "color": "#FFFFFF" },
-  { "background": "#6C3483", "color": "#FFFFFF" },
-  { "background": "#B7950B", "color": "#000000" },
-  { "background": "#117864", "color": "#FFFFFF" },
-  { "background": "#AF601A", "color": "#FFFFFF" },
-  { "background": "#17202A", "color": "#FFFFFF" },
-  { "background": "#7B7D7D", "color": "#000000" },
-  { "background": "#641E16", "color": "#FFFFFF" },
-  { "background": "#154360", "color": "#FFFFFF" },
-  { "background": "#145A32", "color": "#FFFFFF" },
-  { "background": "#512E5F", "color": "#FFFFFF" },
-  { "background": "#7D6608", "color": "#FFFFFF" },
-  { "background": "#1C2833", "color": "#FFFFFF" },
-  { "background": "#566573", "color": "#FFFFFF" },
-  { "background": "#7B241C", "color": "#FFFFFF" },
-  { "background": "#2471A3", "color": "#FFFFFF" },
-  { "background": "#52BE80", "color": "#000000" },
-  { "background": "#BB8FCE", "color": "#000000" },
-  { "background": "#F7DC6F", "color": "#000000" },
-  { "background": "#76D7C4", "color": "#000000" },
-  { "background": "#F1948A", "color": "#000000" },
-  { "background": "#5D6D7E", "color": "#FFFFFF" },
-  { "background": "#212F3C", "color": "#FFFFFF" },
-  { "background": "#6E2C00", "color": "#FFFFFF" },
-  { "background": "#4ECDC4", "color": "#000000" },
-  { "background": "#95A5A6", "color": "#000000" },
-  { "background": "#4A235A", "color": "#FFFFFF" },
-  { "background": "#4D5656", "color": "#FFFFFF" },
-  { "background": "#117A65", "color": "#FFFFFF" },
-  { "background": "#1A5276", "color": "#FFFFFF" },
-  { "background": "#935116", "color": "#FFFFFF" },
+  { name: 'blue', base: '#2563eb', tint: '#dbeafe', text: '#1d4ed8' },
+  { name: 'emerald', base: '#059669', tint: '#d1fae5', text: '#047857' },
+  { name: 'amber', base: '#d97706', tint: '#fef3c7', text: '#92400e' },
+  { name: 'red', base: '#dc2626', tint: '#fee2e2', text: '#b91c1c' },
+  { name: 'violet', base: '#7c3aed', tint: '#ede9fe', text: '#6d28d9' },
+  { name: 'cyan', base: '#0891b2', tint: '#cffafe', text: '#155e75' },
+  { name: 'pink', base: '#db2777', tint: '#fce7f3', text: '#be185d' },
+  { name: 'indigo', base: '#4f46e5', tint: '#e0e7ff', text: '#4338ca' },
+  { name: 'lime', base: '#65a30d', tint: '#ecfccb', text: '#3f6212' },
+  { name: 'orange', base: '#ea580c', tint: '#ffedd5', text: '#9a3412' },
+  { name: 'teal', base: '#0d9488', tint: '#ccfbf1', text: '#115e59' },
+  { name: 'fuchsia', base: '#c026d3', tint: '#fae8ff', text: '#a21caf' },
+  { name: 'sky', base: '#0284c7', tint: '#e0f2fe', text: '#075985' },
+  { name: 'rose', base: '#e11d48', tint: '#ffe4e6', text: '#be123c' },
+  { name: 'purple', base: '#9333ea', tint: '#f3e8ff', text: '#7e22ce' },
+  { name: 'yellow', base: '#ca8a04', tint: '#fef9c3', text: '#854d0e' },
+  { name: 'green', base: '#16a34a', tint: '#dcfce7', text: '#166534' },
+  { name: 'slate', base: '#64748b', tint: '#f1f5f9', text: '#334155' },
 ];
+
+// Status badge colours
+const statusColorNames = { n: 'blue', s: 'amber', a: 'green', r: 'red', e: 'slate', c: 'slate' };
+const pageStatusColors = [
+  ['.controller-wklead, .controller-wkreferrals', { n: 'blue', a: 'indigo', ip: 'amber', rc: 'cyan', c: 'green', l: 'red' }],
+  ['.controller-wksurvey', { n: 'blue', o: 'green', c: 'amber', a: 'slate' }],
+  ['.controller-wkdevices', { new: 'blue', approved: 'green', rejected: 'red' }]
+];
+
+function statusColor(code){
+  code = String(code || '');
+  const key = code.toLowerCase();
+  const page = pageStatusColors.find(([selector]) => $('body').is(selector));
+  const named = (page && page[1][key]) || (/^[a-z]$/i.test(code) && statusColorNames[key]);
+  if(named) return { index: named, color: colorCodeColors.find(c => c.name === named) };
+  const number = /^\d+$/.test(code) ? parseInt(code) : Array.from(code).reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const index = number % colorCodeColors.length;
+  return { index: index, color: colorCodeColors[index] };
+}
 
 // Keep Semantic UI dropdown labels in sync with their native <select>
 (function () {
@@ -374,7 +361,7 @@ $(document).ready(function(){
     }
     $('#quick-search').append($account);
 
-    // The selected class should be added to the menu so that it matches the current page
+    // Mark the current page's menu item
     const projMenus = ['/activity', '/issues', '/time_entries', '/calendar', '/news', '/gantt'];
     const crLink = new URL(window.location.href);
     if(crLink.pathname.length > 5 && crLink.pathname.startsWith('/wk')){
@@ -450,22 +437,12 @@ $(document).ready(function(){
     $('#main-menu .tabs-buttons').remove();
     // The theme has its own side-nav toggle
     $('#sidebar-switch-panel').remove();
-    const link = $('a.icon-only.icon-clear-query').prop('href');
-
-    /* TODO: Need to add close icon for some sidebar menus */
-    // $('a.icon-only.icon-clear-query').before('<a class="close-icon" href="'+link+'"></a>');
-    // $('.query.selected').parents('li').addClass('row');
     $('a.icon-only.icon-clear-query').remove();
 
-    // Project and ERPmine menu icons; the admin menu keeps Redmine's own icons
+    // Project and ERPmine menu icons
     Object.entries(menuIcons).forEach(([key, svg]) => {
       $('#main-menu > ul a.' + key).before(lucide(svg));
     });
-
-    //Adding Admin menu Icons
-    // adminMenusIcons.map(({ key, svg })=>{
-    //   $('#admin-menu .'+key).before(svg);
-    // });
 
     //Adding Default menu Icon
     $('#main-menu ul a').each(function(){
@@ -507,9 +484,6 @@ $(document).ready(function(){
 
   //Redmine Right click list options
   setTimeout(listClickPosition, 200);
-
-  // //accordion section
-  // if($("#accordion").length > 0) $("#accordion").accordion();
 
     // Select all buttons and input type="submit"
     $('input[type="submit"], button[type="button"]').each(function() {
@@ -651,24 +625,12 @@ function savePosition(show=false){
 
 function setColorcode(){
   $("td.colorcode-bg-setup").each(function(){
-    let status, bgObj={};
-    if(this.className.includes('col-status-')){
-      const classArr = this.className.split(' ');
-      const className = classArr.find(name => name.includes('col-status-'));
-      status = className.replace('col-status-','');
-      status = parseInt(status) ? parseInt(status) : status;
-      if(status){
-        if(!Number.isInteger(status)){
-          status = Array.from(status).reduce((sum, char) => sum + char.charCodeAt(0), 0);
-        }
-        status = status >= 50 ? (status % 50) : status;
-        bgObj = colorCodeColors[status] || colorCodeColors[49];
-        if($(this).html()){
-          $(this).html('<div class="colorcode-box-'+status+'">'+$(this).html()+'</div>');
-          $('.colorcode-box-'+status).css({ '--cc-bg': bgObj.background, '--cc-fg': bgObj.color });
-        }
-      }
-    }
+    const className = this.className.split(' ').find(name => name.startsWith('col-status-'));
+    const code = className ? className.replace('col-status-', '') : '';
+    if(!code || code === 'undefined' || !$(this).html()) return;
+    const { index, color } = statusColor(code);
+    $(this).html('<div class="colorcode-box-' + index + '">' + $(this).html() + '</div>');
+    $(this).children('div').css({ '--cc-bg': color.base, '--cc-soft': color.tint, '--cc-fg': color.text });
   });
 }
 
