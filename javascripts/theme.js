@@ -78,7 +78,8 @@ const statusColorNames = { n: 'blue', s: 'amber', a: 'green', r: 'red', e: 'slat
 const pageStatusColors = [
   ['.controller-wklead, .controller-wkreferrals', { n: 'blue', a: 'indigo', ip: 'amber', rc: 'cyan', c: 'green', l: 'red' }],
   ['.controller-wksurvey', { n: 'blue', o: 'green', c: 'amber', a: 'slate' }],
-  ['.controller-wkdevices', { new: 'blue', approved: 'green', rejected: 'red' }]
+  ['.controller-wkdevices', { new: 'blue', approved: 'green', rejected: 'red' }],
+  ['.controller-wktime, .controller-wkexpense', { ps: 'orange', pa: 'teal', pr: 'rose' }]
 ];
 
 function statusColor(code){
