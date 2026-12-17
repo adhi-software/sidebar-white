@@ -316,6 +316,8 @@ html[data-sw-theme="dark"] :is(#context-menu, #context-menu a) { color: var(--sw
 html[data-sw-theme="dark"] :is(#context-menu:hover, #context-menu a:hover) { color: var(--sw-accent) !important; }
 html[data-sw-theme="dark"] :is(.context-menu-selection, .context-menu-selection:hover) { background-color: var(--sw-selected) !important; color: var(--sw-text-strong) !important; }
 html[data-sw-theme="dark"] :is(.context-menu-selection a, .context-menu-selection a:hover) { color: var(--sw-accent) !important; }
+html[data-sw-theme="dark"] #context-menu ul { background: var(--sw-overlay); border-color: var(--sw-border); box-shadow: var(--sw-shadow); }
+html[data-sw-theme="dark"] #context-menu li:not(:hover) { border-color: transparent; }
 
 /* Messages */
 
@@ -426,6 +428,9 @@ html[data-sw-theme="dark"] :is(.invoice-box, .emp-box).blue { color: #85b8ff; }
 html[data-sw-theme="dark"] .invoice-box.green { color: #7ee2b8; }
 html[data-sw-theme="dark"] .invoice-box.red { color: #fd9891; }
 html[data-sw-theme="dark"] :is(.required-star, #material-grid-wrapper .material-grid-required) { color: var(--sw-danger); }
+html[data-sw-theme="dark"] :is(.wk-order-card, .wk-order-items-card) { background: var(--sw-raised); border-color: var(--sw-border); }
+html[data-sw-theme="dark"] .wk-order-items-card .wk-order-total-row { border-top-color: var(--sw-border); }
+html[data-sw-theme="dark"] .wk-generated-order-number { background: var(--sw-input); border-color: var(--sw-border); color: var(--sw-text-strong); }
 
 /* ERPmine inline-coloured headers and panels */
 
