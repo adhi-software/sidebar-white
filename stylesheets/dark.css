@@ -544,7 +544,7 @@ html[data-sw-theme="dark"] .chat-header-actions button.danger:disabled { border-
 html[data-sw-theme="dark"] #agent-chat-messages + #agent-powered-by,
 html[data-sw-theme="dark"] :is(.agent-run-sep::before, .agent-run-sep-label::after) { border-top-color: var(--sw-border); }
 
-html[data-sw-theme="dark"] :is(.agent-welcome h3, .redmine-agent-msg.agent, .redmine-agent-msg.agent ol, .redmine-agent-msg.agent td, .agent-history-panel-header, .agent-history-item-request, #agent-chat-input, .agent-modal h3, .agent-form-actions button),
+html[data-sw-theme="dark"] :is(.agent-welcome h3, .redmine-agent-msg.agent, .redmine-agent-msg.agent ul, .redmine-agent-msg.agent ol, .redmine-agent-msg.agent td, .agent-history-panel-header, .agent-history-item-request, #agent-chat-input, .agent-modal h3, .agent-form-actions button),
 html[data-sw-theme="dark"] :is(.chat-header-actions button:hover, .agent-history-panel-header button:hover) { color: var(--sw-text); }
 
 html[data-sw-theme="dark"] :is(.agent-welcome p, .agent-history-empty, .agent-history-item-time, .agent-history-panel-header button, .agent-form-examples, .chat-header-actions button, .agent-chat-attach, #agent-add-agent, .agent-row-actions button, .agent-form-field label, .agent-form-example-title, .agent-form-section-label, #agent-powered-by),
@@ -558,10 +558,29 @@ html[data-sw-theme="dark"] :is(.chat-header-actions button.primary:hover, .agent
 html[data-sw-theme="dark"] #agent-run-agent.agent-run-pending { background: var(--sw-selected); }
 
 html[data-sw-theme="dark"] :is(.chat-header-actions button.danger:hover, .agent-run-error, .agent-row-actions button.danger:hover) { background: #42221f; }
-html[data-sw-theme="dark"] .approval-badge.rejected { background: #42221f; }
+html[data-sw-theme="dark"] .agent-run-error { color: var(--sw-danger-hover); }
+html[data-sw-theme="dark"] .approval-badge.rejected { background: #42221f; border-color: #ae2e24; color: #fd9891; }
 html[data-sw-theme="dark"] .approval-badge.approved { background: #1c3329; border-color: #216e4e; color: #7ee2b8; }
-html[data-sw-theme="dark"] #agent-chat-header .chat-header-info h2 { color: var(--sw-text-strong); }
+html[data-sw-theme="dark"] :is(#agent-chat-header .chat-header-info h2, .redmine-agent-msg.agent strong) { color: var(--sw-text-strong); }
+html[data-sw-theme="dark"] #agent-chat-attachment-preview { color: var(--sw-accent-hover); }
+html[data-sw-theme="dark"] .agent-chat-attachment-chip { background: var(--sw-hover); }
+html[data-sw-theme="dark"] .agent-chat-attachment-error { color: var(--sw-danger); }
 html[data-sw-theme="dark"] :is(.chat-header-actions button.primary:hover, .agent-row-actions button:hover) { color: var(--sw-accent); }
+
+/* redmine_mcp settings page */
+
+html[data-sw-theme="dark"] #mcp-endpoint-url { background: var(--sw-input); border-color: var(--sw-border); color: var(--sw-text); }
+html[data-sw-theme="dark"] :is(.mcp-section-title, .mcp-tools-group) { border-color: var(--sw-border); }
+html[data-sw-theme="dark"] :is(.mcp-tools-group > legend, .mcp-tool-name code) { color: var(--sw-text-strong); }
+html[data-sw-theme="dark"] .mcp-tool-desc { color: var(--sw-text); }
+html[data-sw-theme="dark"] :is(.mcp-note, #copy-mcp-url) { color: var(--sw-text-muted); }
+html[data-sw-theme="dark"] #copy-mcp-url:hover { background: var(--sw-hover); }
+html[data-sw-theme="dark"] #copy-mcp-url:disabled { color: var(--sw-success); }
+html[data-sw-theme="dark"] :is(.mcp-tools-count, .mcp-method) { background: var(--sw-overlay); color: var(--sw-text-muted); }
+html[data-sw-theme="dark"] .mcp-method-get { background: var(--sw-selected); color: #85b8ff; }
+html[data-sw-theme="dark"] .mcp-method-post { background: #1c3329; color: #7ee2b8; }
+html[data-sw-theme="dark"] :is(.mcp-method-put, .mcp-method-patch) { background: #38291e; color: #fea362; }
+html[data-sw-theme="dark"] .mcp-method-delete { background: #42221f; color: #fd9891; }
 
 /* redmine_otel admin pages */
 
