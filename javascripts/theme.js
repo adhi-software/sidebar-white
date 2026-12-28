@@ -639,7 +639,7 @@ function updateOtherIcons(){
   $('img').each(function(){
     const src = $(this).prop('src');
     if (!src) return; // skip images without a resolvable src (new URL('') throws)
-    const path = (new URL(src)).pathname.replace(/\/plugin_assets\/redmine_wktime\/images\/|\/images\//g, "");
+    const path = (new URL(src)).pathname.replace(/\/plugin_assets\/erpmine\/images\/|\/images\//g, "");
     if(['delete.png', 'edit.png', 'withoutcommant.png', 'stats.png', 'withcommant.png'].includes(path)){
       let key, parent;
       if(path == 'delete.png')
